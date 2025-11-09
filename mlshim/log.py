@@ -2,9 +2,9 @@
 import logging
 import sys
 
-LOG_LEVEL_MAP = {0: "INFO", 1: "DEBUG"}
+LOG_LEVEL_MAP: dict[int, str] = {0: "INFO", 1: "DEBUG"}
 
-LOG_LEVELS = {
+LOG_LEVELS: dict[str, int] = {
     "DEBUG": logging.DEBUG,
     "INFO": logging.INFO,
     "WARNING": logging.WARNING,
@@ -12,16 +12,33 @@ LOG_LEVELS = {
     "CRITICAL": logging.CRITICAL,
 }
 
-LOG_FORMATS = {
+LOG_FORMATS: dict[str, str] = {
     "DEBUG": "%(levelname)s %(name)s: %(message)s",
     "INFO": "%(levelname)s: %(message)s",
 }
 
 
-def configure_logger(stream_level="DEBUG", debug_file=None):
+def configure_logger(
+    stream_level: str | int = "DEBUG", debug_file: str | None = None
+) -> logging.Logger:
     """Configure logging for mlshim.
+
     Set up logging to stdout with given level. If ``debug_file`` is given set
     up logging to file with DEBUG level.
+
+    Parameters
+    ----------
+    stream_level : str or int, optional
+        Logging level for stream handler. If int, maps via LOG_LEVEL_MAP.
+        Default is "DEBUG".
+    debug_file : str, optional
+        Path to debug log file. If provided, file handler is added with
+        DEBUG level. Default is None.
+
+    Returns
+    -------
+    logging.Logger
+        Configured logger instance for 'mlshim'.
     """
     if isinstance(stream_level, int):
         stream_level = LOG_LEVEL_MAP[stream_level]

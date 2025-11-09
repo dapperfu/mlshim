@@ -1,13 +1,20 @@
+"""Setup configuration for mlshim package."""
 from typing import List
 
-from setuptools import find_packages
-from setuptools import setup
+from setuptools import find_packages, setup
 
 import versioneer
 
 
-def readme():
-    with open("README.md") as f:
+def readme() -> str:
+    """Read README.md file.
+
+    Returns
+    -------
+    str
+        Contents of README.md file.
+    """
+    with open("README.md", encoding="utf-8") as f:
         return f.read()
 
 
@@ -19,7 +26,7 @@ setup(
     name="mlshim",
     version=versioneer.get_version(),
     cmdclass=versioneer.get_cmdclass(),
-    python_requires=">=3.5",
+    python_requires=">=3.10",
     description="Matlab Shim for Python",
     long_description=readme(),
     keywords="matlab",
@@ -36,9 +43,9 @@ setup(
         "License :: OSI Approved :: MIT License",
         "Natural Language :: English",
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.6",
-        "Programming Language :: Python :: 3.7",
-        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
     ],
     entry_points={"console_scripts": ["mlshim=mlshim.cli:main"]},
     install_requires=requirements,

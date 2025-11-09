@@ -1,8 +1,15 @@
 # mlshim
 
-A shim to run MATLAB with through Python. Uses Jinja2 to generate a .m file to run.
+A shim to run MATLAB through Python. Uses Jinja2 to generate a .m file to run.
 
-[Windows only](https://www.mathworks.com/help/matlab/ref/matlabwindows.html) since that what Automotive, Aerospace, & Heavy Equipment are all using
+[Windows only](https://www.mathworks.com/help/matlab/ref/matlabwindows.html) since that's what Automotive, Aerospace, & Heavy Equipment are all using.
+
+## Requirements
+
+- Python >= 3.10
+- MATLAB (Windows installation)
+- Click >= 7.0
+- Jinja2
 
 ## Design & Justification:
 
@@ -20,6 +27,36 @@ Created for use with generating Model Based Design code with Jenkins and maintai
 # Install
 
     pip install git+https://github.com/dapperfu/mlshim.git
+
+## Development
+
+### Setup
+
+1. Clone the repository
+2. Create a virtual environment: `python -m venv venv_mlshim`
+3. Activate the virtual environment
+4. Install dependencies: `pip install -e ".[dev]"`
+
+### Code Quality
+
+This project uses:
+- **ruff** for linting and formatting
+- **mypy** for type checking
+- **pre-commit** hooks for automated checks
+
+Run checks manually:
+```bash
+ruff check .
+ruff format .
+mypy .
+```
+
+### Testing
+
+Run tests with pytest:
+```bash
+pytest
+```
 
 # Alternatives
 
